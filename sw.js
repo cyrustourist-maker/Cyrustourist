@@ -1,4 +1,4 @@
-const CYRUS_CACHE = "cyrus-tourist-v23";
+const CYRUS_CACHE = "cyrus-tourist-v24";
 
 const CORE_FILES = [
   "./",
