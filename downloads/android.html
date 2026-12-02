@@ -507,6 +507,12 @@
 
         </p>
 
+        <div class="dl-stats" style="margin:0 auto 18px;padding:12px 14px;border-radius:18px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.14);font-size:14px;line-height:2">
+            📊 تعداد دانلود اپ: <b style="color:#ffd76a;font-size:18px" data-dl="all">۱۵٬۰۰۰</b>
+            <br>
+            <span style="opacity:.85">۶۴ بیتی: <b data-dl="64">۱۰٬۰۰۰</b> · ۳۲ بیتی: <b data-dl="32">۵٬۰۰۰</b></span>
+        </div>
+
         <div class="notice">
 
             اگر گوشی قدیمی دارید نسخهٔ ۳۲ بیتی و اگر گوشی جدید دارید نسخهٔ ۶۴ بیتی را دانلود کنید.
@@ -609,6 +615,8 @@
 
         function startDownload(apkPath) {
 
+            if (window.CyrusDL) CyrusDL.hit(apkPath === APK64 ? "64" : "32");
+
             const result =
                 document.getElementById("result");
 
@@ -692,6 +700,8 @@
         }
 
     </script>
+
+<script src="../js/download-counter.js" defer></script>
 
 </body>
 
