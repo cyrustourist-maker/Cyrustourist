@@ -505,6 +505,10 @@
 
         </p>
 
+        <div class="dl-stats" style="margin:0 auto 18px;padding:12px 14px;border-radius:18px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.14);font-size:14px;line-height:2">
+            📊 تعداد دانلود نسخهٔ ۳۲ بیتی: <b style="color:#ffd76a;font-size:18px" data-dl="32">۵٬۰۰۰</b>
+        </div>
+
         <div class="notice">
 
             نسخهٔ مخصوص گوشی‌های قدیمی (۳۲ بیتی)
@@ -590,6 +594,8 @@
         var APK64 = "https://github.com/cyrustourist-maker/Cyrustourist/releases/download/app-latest/Cyrustourist64.ir.apk";
 
         function startDownload(apkPath) {
+
+            if (window.CyrusDL) CyrusDL.hit(apkPath === APK64 ? "64" : "32");
 
             const result =
                 document.getElementById("result");
@@ -696,6 +702,8 @@
         }
 
     </script>
+
+<script src="../js/download-counter.js" defer></script>
 
 </body>
 
