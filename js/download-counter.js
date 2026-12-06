@@ -2,15 +2,16 @@
  * شمارندهٔ دانلود سایروس توریست
  * - ۶۴ بیتی از ۱۰۰۰۰ و ۳۲ بیتی از ۵۰۰۰ شروع می‌شود (عدد پایه + تعداد واقعی ثبت‌شده)
  * - هر بار که کاربر دکمهٔ دانلود را بزند، یک دانلود ثبت می‌شود
- * - سرویس شمارنده: counterapi.dev (رایگان، بدون سرور اختصاصی)
+ * - سرویس شمارنده: ورکر سایروس توریست (D1)
  * - اگر اینترنت یا سرویس در دسترس نباشد، آخرین عدد ذخیره‌شده نمایش داده می‌شود
  *   و دانلودِ ثبت‌نشده در همین مرورگر می‌ماند و در بازدید بعدی ارسال می‌شود.
  */
 (function () {
   "use strict";
 
-  var NS = "cyrustourist-ir-downloads";
-  var API = "https://api.counterapi.dev/v1/" + NS + "/";
+  /* آدرس ورکر شمارنده (worker80.js) — اگر اسم ورکر شما فرق دارد فقط همین خط را عوض کنید */
+  var WORKER = "https://cyrus-tourist-site-counter.cyrustourist.workers.dev";
+  var API = WORKER + "/counter/";
   var BASE = { "64": 10000, "32": 5000, "visits": 10000 };
   var KEYS = { "64": "android64", "32": "android32", "visits": "downloads-visits" };
   var LS_COUNT = "cyrus_dl_count_";
