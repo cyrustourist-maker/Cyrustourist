@@ -2,16 +2,17 @@
  * شمارندهٔ دانلود سایروس توریست
  * - ۶۴ بیتی از ۱۰۰۰۰ و ۳۲ بیتی از ۵۰۰۰ شروع می‌شود (عدد پایه + تعداد واقعی ثبت‌شده)
  * - هر بار که کاربر دکمهٔ دانلود را بزند، یک دانلود ثبت می‌شود
- * - سرویس شمارنده: ورکر سایروس توریست (D1)
+ * - دانلودها: شمارندهٔ GitHub Release — بازدیدها: counterapi.dev
  * - اگر اینترنت یا سرویس در دسترس نباشد، آخرین عدد ذخیره‌شده نمایش داده می‌شود
  *   و دانلودِ ثبت‌نشده در همین مرورگر می‌ماند و در بازدید بعدی ارسال می‌شود.
  */
 (function () {
   "use strict";
 
-  /* آدرس ورکر شمارنده (worker80.js) — اگر اسم ورکر شما فرق دارد فقط همین خط را عوض کنید */
-  var WORKER = "https://cyrus-tourist-site-counter.cyrustourist.workers.dev";
-  var API = WORKER + "/counter/";
+  /* بازدیدها: سرویس رایگان بیرونی (گیت‌هاب فایل ثابت است و نمی‌تواند عدد بازدیدکننده‌ها را ذخیره کند) */
+  var API = "https://api.counterapi.dev/v1/cyrustourist-ir-downloads/";
+  /* دانلودها: شمارندهٔ خودِ گیت‌هاب برای فایل‌های APK در Release (واقعی و دقیق) */
+  var GH_RELEASE = "https://api.github.com/repos/cyrustourist-maker/Cyrustourist/releases/tags/app-latest";
   var BASE = { "64": 10000, "32": 5000, "visits": 10000 };
   var KEYS = { "64": "android64", "32": "android32", "visits": "downloads-visits" };
   var LS_COUNT = "cyrus_dl_count_";
@@ -63,7 +64,21 @@
     }
   }
 
+  function fetchGithub() {
+    return timeoutFetch(GH_RELEASE, 8000).then(function (rel) {
+      var sum = { "64": 0, "32": 0 };
+      (rel && rel.assets || []).forEach(function (a) {
+        var n = String(a.name || "");
+        if (/64/.test(n)) sum["64"] += Number(a.download_count) || 0;
+        else if (/32/.test(n)) sum["32"] += Number(a.download_count) || 0;
+      });
+      remember("64", sum["64"]);
+      remember("32", sum["32"]);
+    }, function () { /* اینترنت قطع یا محدودیت گیت‌هاب */ });
+  }
+
   function fetchCount(v) {
+    if (v === "64" || v === "32") return fetchGithub();
     return timeoutFetch(API + KEYS[v], 6000).then(function (j) {
       remember(v, Number(j && j.count));
     }, function () {
@@ -72,6 +87,8 @@
   }
 
   function sendHit(v) {
+    /* دانلودها را خودِ گیت‌هاب می‌شمارد؛ چیزی ارسال نمی‌شود */
+    if (v === "64" || v === "32") return Promise.resolve(true);
     return timeoutFetch(API + KEYS[v] + "/up", 8000).then(function (j) {
       remember(v, Number(j && j.count));
       return true;
