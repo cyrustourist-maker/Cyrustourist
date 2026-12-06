@@ -97,6 +97,9 @@ body{
   display:grid;place-items:center;color:var(--gold);
 }
 svg{display:block}
+a.round,a.lang,a.user,a.search,a.logo{text-decoration:none}
+a.logo{display:block}
+a.search{color:#e9f1ff}
 
 /* ---------- brand ---------- */
 .brand{margin-top:6px;text-align:center}
@@ -209,23 +212,23 @@ svg{display:block}
 
   <!-- نوار بالا (نمایشی) -->
   <header class="top" aria-label="نوار بالا">
-    <div class="round" aria-hidden="true">
+    <a class="round" href="classic.html" aria-label="ورود به سایت اصلی">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </div>
+    </a>
     <div class="top-right">
-      <div class="lang" aria-hidden="true">
+      <a class="lang" href="classic.html" aria-label="زبان - ورود به سایت اصلی">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0a1d3c" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3 3 16.500 0 19M12 2.5c-3 3-3 16.500 0 19"/></svg>
         <span>FA</span>
-      </div>
-      <div class="user" aria-hidden="true">
+      </a>
+      <a class="user" href="classic.html" aria-label="حساب کاربری - ورود به سایت اصلی">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.800 20.500c.6-4 4-6.200 8.200-6.200s7.600 2.200 8.200 6.200c.1.600-.3 1-.9 1H4.700c-.6 0-1-.4-.9-1z"/></svg>
-      </div>
+      </a>
     </div>
   </header>
 
   <!-- برند -->
   <section class="brand">
-    <div class="logo"><img src="assets/images/logo.png" alt="لوگوی سایروس توریست" width="108" height="108" fetchpriority="high"></div>
+    <a class="logo" href="classic.html" aria-label="سایروس توریست - ورود به سایت اصلی"><img src="assets/images/logo.png" alt="لوگوی سایروس توریست" width="108" height="108" fetchpriority="high"></a>
     <h1>CYRUS TOURIST</h1>
     <div class="fa">سایروس توریست</div>
     <div class="en">From Iran to the World</div>
@@ -242,7 +245,7 @@ svg{display:block}
   </div>
 
   <!-- جستجو (نمایشی) -->
-  <div class="search" role="presentation" aria-hidden="true">
+  <a class="search" href="classic.html" aria-label="کجا می‌خواهید بروید؟ - ورود به سایت اصلی">
     <div class="btn-c">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg>
     </div>
@@ -250,7 +253,7 @@ svg{display:block}
     <div class="btn-c">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20.500s-8.500-5.200-8.500-11A4.800 4.800 0 0 1 12 6.700a4.800 4.800 0 0 1 8.500 2.800c0 5.800-8.500 11-8.500 11z"/></svg>
     </div>
-  </div>
+  </a>
 
   <!-- سه دکمه‌ی هدایت به بازار -->
   <div class="row">
