@@ -1,9 +1,10 @@
-const CYRUS_CACHE = "cyrus-tourist-v24";
+const CYRUS_CACHE = "cyrus-tourist-v26";
 
 const CORE_FILES = [
   "./",
   "index.html",
   "classic.html",
+  "js/cyrus-home.js",
   "games.html",
   "install.html",
   "register.html",
